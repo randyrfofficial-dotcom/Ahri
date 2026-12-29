@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17111f">
+  <meta name="description" content="Ahri en la web: chat, tareas, memoria, documentos y código.">
+  <title>Ahri Web</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Navegación principal">
+      <div class="brand">
+        <div class="avatar" aria-hidden="true">🦊</div>
+        <div>
+          <strong>Ahri</strong>
+          <span id="modeLabel">Modo demo</span>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="chat">💬 <span>Chat</span></button>
+        <button class="nav-item" data-view="tasks">✓ <span>Tareas</span></button>
+        <button class="nav-item" data-view="memory">🧠 <span>Memoria</span></button>
+        <button class="nav-item" data-view="docs">📄 <span>Documentos</span></button>
+        <button class="nav-item" data-view="code">&lt;/&gt; <span>Código</span></button>
+        <button class="nav-item" data-view="settings">⚙ <span>Ajustes</span></button>
+      </nav>
+      <p class="side-note">Web v0.1 · prototipo local<br>La memoria sincronizada llegará con la nube.</p>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="viewTitle">Chat</h1>
+          <p id="viewSubtitle">Habla con Ahri desde el navegador.</p>
+        </div>
+        <button id="newChat" class="ghost">Nuevo chat</button>
+      </header>
+
+      <section id="view-chat" class="view active" aria-label="Chat">
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <div id="sources" class="sources" hidden></div>
+        <form id="chatForm" class="composer">
+          <label class="search-toggle">
+            <input id="useSearch" type="checkbox">
+            <span>Buscar web</span>
+          </label>
+          <textarea id="chatInput" rows="2" maxlength="8000" placeholder="Escríbele a Ahri…" required></textarea>
+          <button id="sendButton" class="primary" type="submit">Enviar</button>
+        </form>
+      </section>
+
+      <section id="view-tasks" class="view" aria-label="Tareas">
+        <div class="panel-head">
+          <div><h2>Tareas</h2><p>Base visual local. En la nube podrán seguir en segundo plano.</p></div>
+        </div>
+        <form id="taskForm" class="inline-form">
+          <input id="taskInput" maxlength="180" placeholder="Nueva tarea…" required>
+          <button class="primary" type="submit">Añadir</button>
+        </form>
+        <ul id="taskList" class="cards"></ul>
+      </section>
+
+      <section id="view-memory" class="view" aria-label="Memoria">
+        <div class="panel-head">
+          <div><h2>Memoria</h2><p>Recuerdos del prototipo, guardados solo en este navegador.</p></div>
+        </div>
+        <form id="memoryForm" class="inline-form">
+          <input id="memoryInput" maxlength="500" placeholder="Algo que Ahri debe recordar…" required>
+          <button class="primary" type="submit">Recordar</button>
+        </form>
+        <ul id="memoryList" class="cards"></ul>
+      </section>
+
+      <section id="view-docs" class="view" aria-label="Documentos">
+        <div class="panel-head">
+          <div><h2>Documentos</h2><p>Notas locales de prueba. PDF, Word y Excel irán en el servidor.</p></div>
+          <button id="newDoc" class="primary">Nuevo</button>
+        </div>
+        <div class="split">
+          <ul id="docList" class="cards compact"></ul>
+          <div class="editor-card">
+            <input id="docTitle" placeholder="Título">
+            <textarea id="docContent" rows="14" placeholder="Escribe aquí…"></textarea>
+            <div class="row">
+              <button id="saveDoc" class="primary">Guardar</button>
+              <button id="deleteDoc" class="danger">Borrar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-code" class="view" aria-label="Código">
+        <div class="panel-head">
+          <div><h2>Código</h2><p>Editor HTML local con vista previa segura. Python/Git irán en la nube.</p></div>
+          <button id="runCode" class="primary">Vista previa</button>
+        </div>
+        <div class="split code-split">
+          <textarea id="codeInput" class="code" spellcheck="false"></textarea>
+          <iframe id="codePreview" title="Vista previa de código" sandbox=""></iframe>
+        </div>
+      </section>
+
+      <section id="view-settings" class="view" aria-label="Ajustes">
+        <div class="settings-card">
+          <h2>Conexión con la nube</h2>
+          <p>Sin endpoint, Ahri funciona en <strong>modo demo</strong> y no usa claves. Cuando publiques el backend, pega aquí su dirección. Las claves de SEA-LION y LangSearch nunca van en esta web: viven como secretos del servidor.</p>
+          <label>
+            Endpoint del backend
+            <input id="endpointInput" type="url" placeholder="https://tu-backend.example">
+          </label>
+          <label>
+            Token personal de acceso (opcional)
+            <input id="tokenInput" type="password" autocomplete="off" placeholder="Solo si configuraste AHRI_ACCESS_TOKEN">
+          </label>
+          <div class="row">
+            <button id="saveSettings" class="primary">Guardar</button>
+            <button id="testSettings" class="ghost">Probar conexión</button>
+          </div>
+          <p id="settingsStatus" class="status" role="status"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
